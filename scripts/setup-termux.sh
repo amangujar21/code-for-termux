@@ -223,11 +223,18 @@ mv "$BRIDGE_HOME/app.new" "$BRIDGE_HOME/app"
 rm -rf "$BRIDGE_HOME/app.old"
 install -m 755 "$BRIDGE_HOME/app/start-bridge.sh" "$BRIDGE_HOME/start-bridge.sh"
 
-# Bundled skills and agents. Same-named files are replaced, so updates reach the phone; others are left alone.
+# Bundled skills. Same-named skills are replaced, so updates reach the phone; others are left alone.
 say "Installing the bundled skills"
-mkdir -p "$HOME/.claude/skills" "$HOME/.claude/agents"
+# Remove the chapter workflow bundled before 0.6.0.
+rm -rf "$HOME/.claude/skills/write-chapter" "$HOME/.claude/skills/revise-chapter" \
+  "$HOME/.claude/skills/summarize-chapters" \
+  "$HOME/.claude/agents/chapter-writer.md" "$HOME/.claude/agents/chapter-summarizer.md"
+mkdir -p "$HOME/.claude/skills"
+# Replace each bundled skill folder whole, so files dropped from a skill don't linger.
+for skill in "$BRIDGE_HOME/app/claude/skills/"*/; do
+  rm -rf "$HOME/.claude/skills/$(basename "$skill")"
+done
 cp -R "$BRIDGE_HOME/app/claude/skills/." "$HOME/.claude/skills/"
-cp -R "$BRIDGE_HOME/app/claude/agents/." "$HOME/.claude/agents/"
 
 umask 077
 cat > "$BRIDGE_HOME/config.json" <<EOF

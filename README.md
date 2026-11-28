@@ -47,17 +47,26 @@ reach it. It holds Termux's wake lock only while a session is open, so an idle p
 
 ## Bundled novel-writing skills
 
-Setup also installs a few skills and agents into Termux's `~/.claude` (sources in `bridge/claude/`):
+Setup installs a lean, scene-by-scene drafting workflow into Termux's `~/.claude/skills` (sources in
+`bridge/claude/skills/`). It runs in one session with no subagents and no chapter summaries, so each
+scene reads only its card, the cast lines for who is present, the active continuity ledger and the
+last 40 lines of the previous scene.
 
-- `/new-novel` interviews you about the premise, characters, style and structure, then creates the
-  project folder with its story bible and outline. Put it in phone storage so Obsidian can open it.
-- `/write-chapter [N] [premise]` writes the next chapter (or chapter N) in a fresh subagent, so the
-  chat's context stays small. Each chapter is its own Markdown file, with a summary and fact-sheet
-  update that the next chapter reads.
-- `/revise-chapter N <notes>` and `/summarize-chapters` revise a chapter and backfill summaries.
+- `/new-novel [idea]` copies the harness (voice bible, `taste.md`, ledger, scene-card template and
+  the `prose-check.mjs` checker) into a project folder, then fills in the premise, cast and first
+  scene card with you. Put it in phone storage so Obsidian can open it.
+- `/scene <card>` drafts one scene (~700–1,400 words), runs the prose checker, repairs hard flags in
+  place and stops for your review.
+- `/fix <scene> [notes]` makes surgical line edits; reusable notes become rules in `taste.md`.
+- `/options <moment>` gives three distinct variants for an opening, turn, line or ending.
+- `/ledger <scene>` logs 1–4 continuity lines after you approve a scene, archiving resolved ones.
+  Run `/clear` afterwards so old drafts stop costing tokens.
+- `/cold-read <scenes>` is a prose-only critique to run every 3–5 scenes.
 
-Setup and app updates replace these files, so make lasting changes in `bridge/claude/`, not on the
-phone. Copy the same folders into `~/.claude` to use them on a PC.
+Open sessions in the novel's folder: its `CLAUDE.md` holds the craft and token rules. Setup and app
+updates replace these skills (and remove the old `/write-chapter` workflow), so make lasting changes
+in `bridge/claude/skills/`, not on the phone. Copy the same folders into `~/.claude/skills` to use
+them on a PC.
 
 ## What the app does
 
